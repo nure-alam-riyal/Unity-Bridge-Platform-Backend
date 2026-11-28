@@ -636,16 +636,16 @@ async function run() {
         const tran_id = new ObjectId().toString();
         
         // Dynamically toggle local testing host vs Vercel environment base URLs
-        const serverBaseUrl = "https://unity-bridge-platform-backend.vercel.app"
+        const serverBaseUrl = "http://localhost:5050"
 
         const paymentData = {
           total_amount: Number(amount),
           currency: 'BDT',
           tran_id: tran_id,
-          success_url: `https://unity-bridge-platform-backend.vercel.app/payment/success/${tran_id}`,
-          fail_url: `https://unity-bridge-platform-backend.vercel.app/payment/fail/${tran_id}`,
-          cancel_url: `https://unity-bridge-platform-backend.vercel.app/payment/cancel/${tran_id}`,
-          ipn_url: `https://unity-bridge-platform-backend.vercel.app/payment/ipn`,
+          success_url: `http://localhost:5050/payment/success/${tran_id}`,
+          fail_url: `http://localhost:5050/payment/fail/${tran_id}`,
+          cancel_url: `http://localhost:5050/payment/cancel/${tran_id}`,
+          ipn_url: `http://localhost:5050/payment/ipn`,
           shipping_method: 'No',
           product_name: 'Project Development Aid',
           product_category: 'Charity',
@@ -687,7 +687,7 @@ console.log(paymentData)
         const paymentResponse = req.body; // Data payload contains variables mapped initially inside value_a & value_b
 
         // Set frontend dashboard redirection endpoint
-        const clientDashboardUrl = `https://unity-bridge-platform.vercel.app/donor`
+        const clientDashboardUrl = `http://localhost:5173/donor`
         if (paymentResponse && paymentResponse.status === 'VALID') {
           const confirmedAmount = Number(paymentResponse.amount);
           const projectId = paymentResponse.value_a;
